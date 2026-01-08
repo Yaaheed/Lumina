@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lumina Elite - Ultimate E-commerce Experience">
+    <title>Lumina Elite | The Future of Commerce</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --accent: #f43f5e;
+            --bg-light: #ffffff;
+            --bg-dark: #07090e;
+            --card-light: #f8fafc;
+            --card-dark: #111827;
+            --text-light: #1e293b;
+            --text-dark: #f1f5f9;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-dark: rgba(15, 23, 42, 0.8);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-lg: 24px;
+            --radius-md: 12px;
+        }
+
+        /* --- Global & Scrollbar --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg-light); color: var(--text-light); transition: background 0.5s ease; overflow-x: hidden; }
+        body.dark-mode { background: var(--bg-dark); color: var(--text-dark); }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        .hidden { display: none !important; }
+
+        /* --- Animations --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes slideRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes skeleton { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes logoPulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Header --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            height: 80px; display: flex; align-items: center;
+        }
+        .dark-mode header { background: var(--glass-dark); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -1px; color: var(--primary); cursor: pointer; }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-actions { display: flex; align-items: center; gap: 1.5rem; }
+        .action-btn { font-size: 1.4rem; position: relative; cursor: pointer; background: none; border: none; color: inherit; }
+        .badge {
+            position: absolute; top: -5px; right: -8px; background: var(--accent);
+            color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 20px;
+            font-weight: 800; border: 2px solid white;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh; position: relative; display: flex; align-items: center;
+            background: #000; overflow: hidden; color: white;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.8)),
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            animation: panZoom 30s infinite alternate;
+        }
+        @keyframes panZoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute; inset: 0; pointer-events: none;
+        }
+        .particle {
+            position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.6);
+            border-radius: 50%; animation: float 6s ease-in-out infinite;
+            top: 20%;
+        }
+        .particle:nth-child(2) { top: 40%; }
+        .particle:nth-child(3) { top: 60%; }
+        .particle:nth-child(4) { top: 30%; }
+        .particle:nth-child(5) { top: 50%; }
+        .particle:nth-child(6) { top: 70%; }
+        .particle:nth-child(7) { top: 25%; }
+        .particle:nth-child(8) { top: 45%; }
+        .particle:nth-child(9) { top: 65%; }
+
+        .hero-content { position: relative; z-index: 10; max-width: 800px; animation: fadeIn 1.2s ease; }
+        .hero h1 { font-size: clamp(3.5rem, 10vw, 6rem); font-weight: 800; line-height: 0.9; margin-bottom: 2rem; }
+        .hero p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 3rem; max-width: 600px; line-height: 1.6; }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 1.2rem 3rem; border-radius: 50px; font-weight: 700;
+            display: inline-block; cursor: pointer; transition: var(--transition);
+            border: none; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 25px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 35px var(--primary-glow); }
+        
+        /* Ripple Effect */
+        .ripple { position: absolute; background: rgba(255,255,255,0.3); border-radius: 50%; transform: scale(0); animation: rippleEffect 0.6s linear; pointer-events: none; }
+        @keyframes rippleEffect { to { transform: scale(4); opacity: 0; } }
+
+        /* --- Shop Controls --- */
+        .shop-header { padding: 100px 0 50px 0; text-align: center; }
+        .shop-header h2 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem;
+            background: var(--card-light); padding: 1.5rem; border-radius: var(--radius-md);
+        }
+        .dark-mode .controls { background: var(--card-dark); }
+
+        .filter-group { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 5px; }
+        .pill { 
+            padding: 0.8rem 1.8rem; border-radius: 50px; background: rgba(0,0,0,0.05); 
+            font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.3s;
+        }
+        .dark-mode .pill { background: rgba(255,255,255,0.05); }
+        .pill.active { background: var(--primary); color: white; }
+
+        .search-box { position: relative; flex: 1; max-width: 400px; }
+        .search-box input {
+            width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 50px;
+            border: 1px solid rgba(0,0,0,0.1); outline: none; background: transparent; color: inherit;
+        }
+
+        /* --- Product Grid --- */
+        .product-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem; margin-bottom: 100px;
+        }
+
+        .product-card {
+            background: var(--card-light); border-radius: var(--radius-lg);
+            overflow: hidden; position: relative; transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .dark-mode .product-card { background: var(--card-dark); border-color: rgba(255,255,255,0.03); }
+        .product-card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+
+        .img-box { height: 350px; overflow: hidden; position: relative; }
+        .product-img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s ease; }
+        .product-card:hover .product-img { transform: scale(1.1); }
+
+        .card-actions {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(30px);
+            display: flex; gap: 1rem; opacity: 0; transition: 0.4s;
+        }
+        .product-card:hover .card-actions { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .icon-btn {
+            width: 50px; height: 50px; background: white; border-radius: 50%;
+            display: grid; place-items: center; color: #000; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-info { padding: 2rem; }
+        .product-info h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .price-tag { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+
+        /* --- Skeleton Loaders --- */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%; animation: skeleton 1.5s infinite;
+        }
+
+        /* --- Sidebars & Modals --- */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px); z-index: 2000; display: none;
+        }
+        .sidebar {
+            position: fixed; top: 0; right: -500px; width: 500px; height: 100%;
+            background: var(--bg-light); z-index: 3000; padding: 3rem;
+            transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column;
+        }
+        .dark-mode .sidebar { background: var(--bg-dark); }
+        .sidebar.active { right: 0; }
+
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+        .cart-list { flex: 1; overflow-y: auto; }
+
+        .cart-item {
+            display: flex; gap: 1.5rem; margin-bottom: 2rem; align-items: center;
+            padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+
+        /* --- Checkout Success --- */
+        .success-checkmark {
+            width: 80px; height: 80px; margin: 0 auto 2rem; border-radius: 50%;
+            background: #4ade80; display: grid; place-items: center; color: white;
+            font-size: 2rem; transform: scale(0); transition: 0.5s;
+        }
+        .active .success-checkmark { transform: scale(1); }
+
+        /* --- Footer --- */
+        footer { background: #000; color: white; padding: 100px 0 50px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4rem; margin-bottom: 50px; }
+        .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; }
+        .footer-links li { margin-bottom: 0.8rem; opacity: 0.6; cursor: pointer; }
+        .footer-links li:hover { opacity: 1; color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; right: -100%; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo" onclick="window.scrollTo(0,0)">LUMINA<span>.</span></div>
+            
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#shop">Collection</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="action-btn" id="themeBtn">🌙</button>
+                <div class="action-btn" onclick="toggleSidebar('wishlist')">
+                    ❤️<span class="badge" id="wishBadge">0</span>
+                </div>
+                <div class="action-btn" onclick="toggleSidebar('cart')">
+                    👜<span class="badge" id="cartBadge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <!-- Floating Particles -->
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 0.5s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 0.8s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 1.8s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 2.8s;"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="heroTitle">Defining the Edge of Design.</h1>
+                <p>Curated tech essentials that merge high-performance engineering with minimalist aesthetics. Your workspace, redefined.</p>
+                <button class="btn btn-primary" onclick="document.getElementById('shop').scrollIntoView()">Explore Collection</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container" id="shop">
+        <div class="shop-header">
+            <h2>Seasonal Drop</h2>
+            <p>Edition 2026 — Limited Availability</p>
+        </div>
+
+        <div class="controls">
+            <div class="filter-group" id="filters">
+                <div class="pill active" data-cat="all">All Items</div>
+                <div class="pill" data-cat="audio">Audio</div>
+                <div class="pill" data-cat="wearables">Wearables</div>
+                <div class="pill" data-cat="desk">Desk Setup</div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+
+            <select id="sortSelect" style="padding: 0.8rem; border-radius: 50px; border: 1px solid #ddd; background: transparent; color: inherit;">
+                <option value="default">Sort By</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <div class="product-card skeleton" style="height: 450px;"></div>
+            <div class="product-card skeleton" style="height: 450px;"></div>
+            <div class="product-card skeleton" style="height: 450px;"></div>
+        </div>
+    </main>
+
+    <aside class="sidebar" id="cartSidebar">
+        <div class="sidebar-header">
+            <h2>Your Bag</h2>
+            <button class="action-btn" onclick="closeAll()">✕</button>
+        </div>
+        <div class="cart-list" id="cartItems"></div>
+        <div id="cartSummary" style="padding-top: 2rem; border-top: 1px solid #eee;">
+            <div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:800; margin-bottom:2rem;">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%" id="checkoutBtn">Secure Checkout</button>
+        </div>
+    </aside>
+
+    <aside class="sidebar" id="wishlistSidebar">
+        <div class="sidebar-header">
+            <h2>Wishlist</h2>
+            <button class="action-btn" onclick="closeAll()">✕</button>
+        </div>
+        <div class="cart-list" id="wishlistItems"></div>
+    </aside>
+
+    <div class="sidebar" id="quickView" style="left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.9); right: auto; height: auto; border-radius: 24px; opacity: 0; pointer-events: none;">
+        <div class="sidebar-header">
+            <h2 id="qvTitle">Product Details</h2>
+            <button class="action-btn" onclick="closeAll()">✕</button>
+        </div>
+        <div id="qvBody" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <img id="qvImg" src="" style="width: 100%; border-radius: 12px;">
+            <div>
+                <h3 id="qvName" style="font-size: 2rem; margin-bottom: 1rem;"></h3>
+                <p id="qvDesc" style="opacity: 0.7; margin-bottom: 2rem; line-height: 1.6;"></p>
+                <p id="qvPrice" style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 2rem;"></p>
+                <button class="btn btn-primary" id="qvAddBtn">Add to Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="container" id="contact" style="padding: 100px 0;">
+        <div style="max-width: 600px; margin: 0 auto; background: var(--card-light); padding: 4rem; border-radius: var(--radius-lg);" class="dark-mode-card">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">Newsletter</h2>
+            <p style="text-align: center; margin-bottom: 2rem; opacity: 0.7;">Join 50,000+ pioneers getting exclusive early access to drops.</p>
+            <form id="contactForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="email" placeholder="Email address" required style="padding: 1.2rem; border-radius: 12px; border: 1px solid #ddd; background: transparent; color: inherit;">
+                <button class="btn btn-primary">Subscribe</button>
+            </form>
+            <div id="formMsg" style="margin-top: 1rem; text-align: center; font-weight: 600; display: none;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">LUMINA<span>.</span></div>
+                    <p style="opacity: 0.5; line-height: 1.8;">The world's most curated technology boutique. Designed in London, built for the world.</p>
+                </div>
+                <div>
+                    <h4>Collection</h4>
+                    <ul class="footer-links" style="margin-top: 1rem;">
+                        <li>Audio</li>
+                        <li>Wearables</li>
+                        <li>Desk Setup</li>
+                        <li>Limited Drops</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Social</h4>
+                    <ul class="footer-links" style="margin-top: 1rem;">
+                        <li>Instagram</li>
+                        <li>Twitter / X</li>
+                        <li>Dribbble</li>
+                        <li>LinkedIn</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; opacity: 0.4; font-size: 0.9rem;">
+                <p>&copy; 2026 Lumina Elite. All rights reserved.</p>
+                <p>Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back-to-Top Button -->
+    <button id="backToTop" style="position: fixed; bottom: 2rem; right: 2rem; width: 60px; height: 60px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 1000; box-shadow: 0 10px 25px var(--primary-glow);">
+        ↑
+    </button>
+
+    <!-- Progress Indicator -->
+    <div id="progressBar" style="position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: var(--primary); z-index: 1001; transition: width 0.3s;"></div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" style="position: fixed; inset: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div style="font-size: 4rem; font-weight: 800; color: white; animation: logoPulse 2s infinite;">LUMINA<span style="color: #f43f5e;">.</span></div>
+        <div style="width: 200px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; margin-top: 2rem; overflow: hidden;">
+            <div id="loadingBar" style="height: 100%; background: white; width: 0%; transition: width 0.1s;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Loading Animation
+        window.addEventListener('load', () => {
+            const loadingBar = document.getElementById('loadingBar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').style.opacity = '0';
+                        setTimeout(() => document.getElementById('loadingScreen').remove(), 500);
+                    }, 500);
+                }
+                loadingBar.style.width = progress + '%';
+            }, 100);
+        });
+
+        /**
+         * 📊 DATA REPOSITORY
+         */
+        const PRODUCTS = [
+            { id: 1, name: "Neural Over-Ear", price: 449, cat: "audio", desc: "Studio-grade sound with 40h battery and spatial audio tracking.", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" },
+            { id: 2, name: "Aura Smartwatch v3", price: 320, cat: "wearables", desc: "Bio-metric sensing in a titanium chassis. 7-day battery life.", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" },
+            { id: 3, name: "Apex Mechanical 75%", price: 189, cat: "desk", desc: "Gasket mount, hot-swappable, and custom CNC aluminum frame.", img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=800" },
+            { id: 4, name: "Void Drone X4", price: 899, cat: "tech", desc: "Cinematic 4K drone with AI-driven obstacle avoidance.", img: "https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=800" },
+            { id: 5, name: "Lunar Wireless Mouse", price: 95, cat: "desk", desc: "Zero-latency wireless with 25K DPI sensor and PTFE feet.", img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800" },
+            { id: 6, name: "Zenith Tablet 14", price: 1150, cat: "wearables", desc: "XDR display with M-series chip architecture. Pro workflow ready.", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=800" },
+            { id: 7, name: "Studio Monitor S1", price: 550, cat: "audio", desc: "Active bookshelf speakers with carbon fiber woofers.", img: "https://images.unsplash.com/photo-1543512214-318c7553f230?w=800" },
+            { id: 8, name: "Focus Light Bar", price: 120, cat: "desk", desc: "CRI 95+ light bar for perfect desk illumination.", img: "https://images.unsplash.com/photo-1552831388-6a0b3575b32a?w=800" }
+        ];
+
+        // System State
+        let cart = JSON.parse(localStorage.getItem('lumina_pro_cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('lumina_pro_wish')) || [];
+        let currentFilter = 'all';
+
+        /**
+         * 🚀 INITIALIZATION
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulate loading
+            setTimeout(() => {
+                renderProducts(PRODUCTS);
+            }, 1200);
+
+            updateInterface();
+            initAnimations();
+            
+            // Theme check
+            if(localStorage.getItem('lumina_theme') === 'dark') document.body.classList.add('dark-mode');
+        });
+
+        /**
+         * 🛠️ CORE ENGINE: RENDERING
+         */
+        function renderProducts(data) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = data.length ? data.map(p => `
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="${p.img}" alt="${p.name}" class="product-img" loading="lazy">
+                        <div class="card-overlay">
+                            <button class="icon-btn" onclick="openQuickView(${p.id})">👁️</button>
+                            <button class="icon-btn" onclick="addToWishlist(${p.id})">❤️</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p style="opacity:0.5; font-size:0.8rem; font-weight:800; text-transform:uppercase;">${p.cat}</p>
+                        <h3>${p.name}</h3>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="price-tag">$${p.price}</span>
+                            <button class="btn btn-primary" onclick="addToCart(${p.id})" style="padding: 0.6rem 1.2rem; font-size: 0.8rem;">Add +</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<h2 style="grid-column: 1/-1; text-align:center; opacity:0.5;">No products found...</h2>';
+        }
+
+        /**
+         * 🔍 FILTER & SORT LOGIC
+         */
+        const searchInput = document.getElementById('searchInput');
+        const filters = document.getElementById('filters');
+        const sortSelect = document.getElementById('sortSelect');
+
+        function applyLogic() {
+            let result = [...PRODUCTS];
+            
+            // Category
+            if(currentFilter !== 'all') result = result.filter(p => p.cat === currentFilter);
+            
+            // Search
+            const term = searchInput.value.toLowerCase();
+            if(term) result = result.filter(p => p.name.toLowerCase().includes(term));
+            
+            // Sort
+            if(sortSelect.value === 'low') result.sort((a,b) => a.price - b.price);
+            if(sortSelect.value === 'high') result.sort((a,b) => b.price - a.price);
+
+            renderProducts(result);
+        }
+
+        searchInput.addEventListener('input', applyLogic);
+        sortSelect.addEventListener('change', applyLogic);
+        filters.addEventListener('click', (e) => {
+            if(!e.target.dataset.cat) return;
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            e.target.classList.add('active');
+            currentFilter = e.target.dataset.cat;
+            applyLogic();
+        });
+
+        /**
+         * 🛒 CART & WISHLIST LOGIC
+         */
+        function addToCart(id) {
+            const product = PRODUCTS.find(p => p.id === id);
+            cart.push({...product, cartId: Date.now()});
+            saveState();
+            showNotification(`${product.name} added to bag.`);
+            toggleSidebar('cart');
+        }
+
+        function addToWishlist(id) {
+            const product = PRODUCTS.find(p => p.id === id);
+            if(!wishlist.find(x => x.id === id)) {
+                wishlist.push(product);
+                saveState();
+                showNotification("Added to your wishlist.");
+            }
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            saveState();
+        }
+
+        function removeFromWish(id) {
+            wishlist = wishlist.filter(item => item.id !== id);
+            saveState();
+        }
+
+        function saveState() {
+            localStorage.setItem('lumina_pro_cart', JSON.stringify(cart));
+            localStorage.setItem('lumina_pro_wish', JSON.stringify(wishlist));
+            updateInterface();
+        }
+
+        function updateInterface() {
+            // Badges
+            document.getElementById('cartBadge').innerText = cart.length;
+            document.getElementById('wishBadge').innerText = wishlist.length;
+
+            // Cart Items
+            const cartDisplay = document.getElementById('cartItems');
+            cartDisplay.innerHTML = cart.length ? cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.img}">
+                    <div style="flex:1">
+                        <h4>${item.name}</h4>
+                        <p style="font-weight:800; color:var(--primary)">$${item.price}</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.cartId})" style="color:var(--accent)">✕</button>
+                </div>
+            `).join('') : '<p style="text-align:center; opacity:0.5;">Your bag is empty.</p>';
+
+            // Wishlist Items
+            const wishDisplay = document.getElementById('wishlistItems');
+            wishDisplay.innerHTML = wishlist.length ? wishlist.map(item => `
+                <div class="cart-item">
+                    <img src="${item.img}">
+                    <div style="flex:1">
+                        <h4>${item.name}</h4>
+                        <button class="btn btn-primary" onclick="addToCart(${item.id})" style="padding: 0.3rem 0.8rem; font-size: 0.7rem; margin-top:0.5rem;">Move to Bag</button>
+                    </div>
+                    <button onclick="removeFromWish(${item.id})" style="color:var(--accent)">✕</button>
+                </div>
+            `).join('') : '<p style="text-align:center; opacity:0.5;">Wishlist is empty.</p>';
+
+            // Total
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartTotal').innerText = `$${total.toFixed(2)}`;
+        }
+
+        /**
+         * ✨ UI EFFECTS & MODALS
+         */
+        function toggleSidebar(type) {
+            closeAll();
+            document.getElementById(`${type}Sidebar`).classList.add('active');
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeAll() {
+            document.querySelectorAll('.sidebar').forEach(s => s.classList.remove('active'));
+            const qv = document.getElementById('quickView');
+            qv.style.opacity = '0';
+            qv.style.pointerEvents = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        document.getElementById('overlay').onclick = closeAll;
+
+        // Quick View
+        function openQuickView(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            document.getElementById('qvName').innerText = p.name;
+            document.getElementById('qvDesc').innerText = p.desc;
+            document.getElementById('qvPrice').innerText = `$${p.price}`;
+            document.getElementById('qvImg').src = p.img;
+            document.getElementById('qvAddBtn').onclick = () => { addToCart(p.id); closeAll(); };
+            
+            const qv = document.getElementById('quickView');
+            qv.style.opacity = '1';
+            qv.style.pointerEvents = 'auto';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        // Checkout Button Functionality
+        document.getElementById('checkoutBtn').onclick = () => {
+            if(cart.length === 0) return showNotification("Your bag is empty!");
+            
+            const btn = document.getElementById('checkoutBtn');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const sidebar = document.getElementById('cartSidebar');
+                sidebar.innerHTML = `
+                    <div style="text-align:center; margin-top:5rem;">
+                        <div class="success-checkmark">✓</div>
+                        <h2 style="margin-bottom:1rem;">Payment Successful!</h2>
+                        <p style="opacity:0.7; margin-bottom:2rem;">Your order #LM${Math.floor(Math.random()*9000)} is on its way.</p>
+                        <button class="btn btn-primary" onclick="location.reload()">Back to Home</button>
+                    </div>
+                `;
+                sidebar.classList.add('active');
+                cart = [];
+                saveState();
+            }, 2000);
+        };
+
+        // Theme Toggle
+        document.getElementById('themeBtn').onclick = () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('lumina_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
+        };
+
+        // Form Validation
+        document.getElementById('contactForm').onsubmit = (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('formMsg');
+            msg.style.display = 'block';
+            msg.innerText = "Subscribing...";
+            msg.style.color = "var(--primary)";
+
+            setTimeout(() => {
+                msg.innerText = "Check your inbox for a 15% discount code!";
+                msg.style.color = "#4ade80";
+                e.target.reset();
+            }, 1500);
+        };
+
+        // Notification System
+        function showNotification(text) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed; bottom: 2rem; left: 2rem; background: var(--text-light); 
+                color: white; padding: 1rem 2rem; border-radius: 12px; z-index: 9999;
+                animation: slideRight 0.4s ease; font-weight: 700;
+            `;
+            if(document.body.classList.contains('dark-mode')) notif.style.background = "var(--primary)";
+            notif.innerText = text;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // Hero Parallax & Timer
+        function initAnimations() {
+            let h=4, m=59, s=59;
+            setInterval(() => {
+                s--; if(s<0){s=59; m--;} if(m<0){m=59; h--;}
+                // (Timer logic could be printed to an element if desired)
+            }, 1000);
+            
+            // Hero Title Cycle
+            const titles = ["Defining the Edge of Design.", "Aesthetic Meets Performance.", "Crafted for the Future."];
+            let tIdx = 0;
+            setInterval(() => {
+                tIdx = (tIdx + 1) % titles.length;
+                const el = document.getElementById('heroTitle');
+                el.style.opacity = 0;
+                setTimeout(() => {
+                    el.innerText = titles[tIdx];
+                    el.style.opacity = 1;
+                }, 500);
+            }, 6000);
+        }
+
+        // Ripple Effect
+        document.addEventListener('click', (e) => {
+            if(e.target.classList.contains('btn')) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                e.target.appendChild(ripple);
+                const size = Math.max(e.target.offsetWidth, e.target.offsetHeight);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.offsetX - size/2}px`;
+                ripple.style.top = `${e.offsetY - size/2}px`;
+                setTimeout(() => ripple.remove(), 600);
+            }
+        });
+
+        // Back-to-Top Button & Progress Indicator
+        const backToTopBtn = document.getElementById('backToTop');
+        const progressBar = document.getElementById('progressBar');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+
+            // Update progress bar
+            progressBar.style.width = scrollPercent + '%';
+
+            // Show/hide back-to-top button
+            if (scrollTop > 300) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.visibility = 'visible';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.visibility = 'hidden';
+            }
+        });
+
+        // Back-to-top functionality
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
